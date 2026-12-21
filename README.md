@@ -6,7 +6,7 @@ Capicúa is an educational wallet for kids ages 7 to 12. Kids play short games i
 
 This is a hackathon prototype: a client-side web demo built by a team of 3 in one night so judges could try it from their phones, not a production product. All data is simulated and stored locally in the browser (`localStorage`), with no backend.
 
-**Live demo:** https://facunditas.github.io/capicua/
+**Live demo:** https://facunditas.github.io/capicua-picanthon/
 
 ## What's in the prototype
 
