@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Capicúa: crema de base, seis pasteles y tres colores de acción.
+     Cada pastel tiene su tono suave (fondos), su tono "deep" (bordes y relieves)
+     y su tono de texto (para escribir encima con buen contraste). */
+  --color-cream: #fff8ee;
+  --color-ink: #2d2a3e;
+  --color-ink-soft: #5b5770;
+  --color-line: #ebe5f2;
+  --color-mist: #f6f2ff;
+
+  --color-mint: #d3f4e6;
+  --color-mint-deep: #8edbbe;
+  --color-mint-ink: #17654f;
+  --color-pink: #ffdce8;
+  --color-pink-deep: #ffadc6;
+  --color-pink-ink: #9c2b52;
+  --color-butter: #fff2bf;
+  --color-butter-deep: #ffd86b;
+  --color-butter-ink: #7a5300;
+  --color-lilac: #e8deff;
+  --color-lilac-deep: #bba5f2;
+  --color-lilac-ink: #4a3f94;
+  --color-peach: #ffe3d3;
+  --color-peach-deep: #ffb997;
+  --color-peach-ink: #9a3e1e;
+  --color-sky: #d9eeff;
+  --color-sky-deep: #a3d2f7;
+  --color-sky-ink: #1f5a8a;
+
+  /* Acción: coral para avanzar, verde Capicúa para "bien", moneda para premios */
+  --color-coral: #ff6f59;
+  --color-coral-dark: #b93a26;
+  --color-coral-soft: #ffe1dc;
+  --color-teal: #1e7a70;
+  --color-teal-dark: #135a52;
+  --color-teal-soft: #d3f4e6;
+  --color-coin: #ffc845;
+  --color-coin-dark: #c98f12;
+  --color-coin-soft: #fff2bf;
+  --color-caramel: #d08a4e;
+  --color-caramel-soft: #f6e3d1;
+
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+@layer base {
+  p {
+    text-wrap: pretty;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: #f1ecf8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visible para teclado en todo lo interactivo */
+:focus-visible {
+  outline: 3px solid var(--color-coral-dark);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Botón con relieve: la sombra de abajo se "hunde" al tocar */
+.btn-3d {
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 0 transparent !important;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes confetti {
+  0% { transform: translateY(-20px) rotate(0); opacity: 1; }
+  100% { transform: translateY(520px) rotate(540deg); opacity: 0; }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 111, 89, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(255, 111, 89, 0); }
+}
+.anim-pop { animation: pop 420ms ease-out both; }
+.anim-float { animation: float 3s ease-in-out infinite; }
+.anim-pulse { animation: pulse-ring 1.6s ease-out infinite; }
+.confetti-piece { animation: confetti 1.8s ease-in forwards; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes jump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.08, 0.9); }
+  45% { transform: translateY(-28px) scale(0.95, 1.06); }
+  75% { transform: translateY(0) scale(1.06, 0.94); }
+}
+@keyframes tilt {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-6deg) translateY(-4px); }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.985); }
+}
+@keyframes coin-fly {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1) rotate(360deg); opacity: 0; }
+}
+@keyframes chest-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(6px, -8px); }
+}
+@keyframes peek {
+  0% { transform: translateY(40px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.anim-wiggle { animation: wiggle 700ms ease-in-out; }
+.anim-jump { animation: jump 650ms ease-out; }
+.anim-tilt { animation: tilt 900ms ease-in-out; }
+.anim-breathe { animation: breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.anim-chest { animation: chest-shake 1.2s ease-in-out infinite; }
+.anim-drift { animation: drift 6s ease-in-out infinite; }
+.anim-peek { animation: peek 600ms cubic-bezier(.22,1,.36,1) both; }
+.coin-fly { animation: coin-fly 1.1s ease-out forwards; }
+
+/* Fondo del mundo del chico: crema con manchas pastel suaves */
+.kid-bg {
+  background-color: var(--color-cream);
+}
+
+.family-bg {
+  background-color: var(--color-mist);
+}
+
+/* Smooth landing utilities in the Capicúa palette */
+html {
+  scroll-behavior: smooth;
+}
+
+.landing-wash {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(62% 48% at 6% 12%, rgba(255, 227, 211, 0.72), transparent 68%),
+    radial-gradient(56% 46% at 94% 14%, rgba(211, 244, 230, 0.68), transparent 66%),
+    radial-gradient(45% 40% at 82% 58%, rgba(232, 222, 255, 0.36), transparent 64%);
+}
+
+.landing-spring {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+  opacity: 0;
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-grid > div {
+  overflow: hidden;
+}
+
+@keyframes landing-float-a {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-7px) rotate(-4.5deg); }
+}
+
+@keyframes landing-float-b {
+  0%, 100% { transform: translateY(0px) rotate(5deg); }
+  50% { transform: translateY(-8px) rotate(6.5deg); }
+}
+
+@keyframes landing-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-landing-float-a { animation: landing-float-a 5.4s ease-in-out infinite; }
+.anim-landing-float-b { animation: landing-float-b 6.1s ease-in-out infinite; }
+.anim-landing-fade { animation: landing-fade-up 440ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .anim-landing-float-a,
+  .anim-landing-float-b,
+  .anim-landing-fade {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-wiggle, .anim-jump, .anim-tilt, .anim-breathe, .anim-chest, .anim-drift, .anim-peek, .coin-fly { animation: none !important; }
+  .anim-pop,
+  .anim-float,
+  .anim-pulse,
+  .confetti-piece {
+    animation: none !important;
+  }
+  .confetti-piece { display: none; }
+  .btn-3d { transition: none; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .print-area { overflow: visible !important; height: auto !important; }
+  .phone-frame { box-shadow: none !important; border: none !important; width: 100% !important; height: auto !important; }
+}
